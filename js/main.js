@@ -1,50 +1,84 @@
 /* =========================================================================
    EDIT EVERYTHING HERE
-   All text, photos, screenshots, projects and links live in this one object.
+   All text, photos, projects and links live in this one object (SITE).
    You never need to touch the design code below it.
 
-   - To change your photo: put your image in the assets folder and change
-     profile.photo (for example 'assets/me.jpg').
-   - To change screenshots: put your images in assets/projects/<project>/
-     and change the file names in "screenshots" and in each module's "image".
-     PNG, JPG, WEBP and SVG all work.
-   - Empty links ('') hide their button.
-   - Module icons you can use: user, users, shield, briefcase, folder, hammer,
-     star, wallet, chat, bell, chart, dashboard, settings, book, calendar,
-     clipboard, school, map, mic, headphones, repeat, globe, wifi, layers, target
+   - profile: name, location, photo, rotating titles, intro, about text,
+     education, skill groups.
+   - education.year: the only missing fact on the page — replace the
+     [CONFIRM: graduation year] marker with your real year, e.g. '2024'.
+   - contact: WhatsApp number (digits only, with country code), email,
+     GitHub link. An empty link ('') hides its button.
+   - expertise: the four cards in the Expertise section.
+   - projects: each project has id, name, short, description, tech, links,
+     screenshots, modules, problemSolving (4-6 short points) and
+     architecture ({ points, diagram, caption }). Diagrams are built by
+     the diagram() function further down, keyed by architecture.diagram.
+     A project with an empty screenshots list shows a clean
+     "Screenshots coming soon" state instead of broken images.
+   - Modules only need an "image" if a screenshot exists for them;
+     without one the card renders without an image (no broken images).
+
+   Module icons you can use: user, users, shield, briefcase, folder, hammer,
+   star, wallet, chat, bell, chart, dashboard, settings, book, calendar,
+   clipboard, school, map, mic, headphones, repeat, globe, wifi, layers,
+   target, code, cpu, database, flow, truck, file, box, coins, image
    ========================================================================= */
 const SITE = {
   profile: {
-    name: 'Abdallah',
-    location: 'Based in Somaliland',
-    photo: 'assets/profile.jpg', // <-- CHANGE: your photo
-    typing: ['WordPress Developer', 'Vibe Coder', 'AWS Cloud Computing (Coming Soon)'],
-    intro: 'A developer and entrepreneur who builds real software for real problems.',
+    name: 'Abdilahi',
+    location: 'Based in Nairobi, Kenya',
+    photo: 'assets/profile.jpg', // <-- your photo
+    titles: ['IT Graduate', 'WordPress Developer', 'AI Software Engineer', 'AI-Assisted Full-Stack Developer'],
+    intro:
+      'Software developer based in Nairobi, Kenya. I build WordPress plugins and full-stack products ' +
+      'with AI-assisted development, from first design to hand-over.',
+    education: {
+      degree: 'BIT, Amoud University',
+      year: '[CONFIRM: graduation year]', // <-- CONFIRM: replace with your graduation year, e.g. '2024'
+    },
     about:
-      'I am a developer and entrepreneur from Somaliland. I build WordPress plugins and websites, and I use AI-assisted ' +
-      '"vibe coding" to ship full products fast: from a hiring and payments platform to a language-learning app. ' +
-      'Right now I am learning AWS cloud computing so my products can scale.',
-    skills: [
-      { name: 'WordPress' },
-      { name: 'PHP' },
-      { name: 'MySQL' },
-      { name: 'JavaScript' },
-      { name: 'Vibe Coding' },
-      { name: 'AWS (Learning)', learning: true },
+      'I am an IT graduate of Amoud University based in Nairobi, Kenya. I build WordPress plugins and websites, ' +
+      'and I develop complete products with AI-assisted development: I plan the system, review the generated code, ' +
+      'and test the result before it ships. My projects include UNISCO, a hiring and mobile-money platform built ' +
+      'for Somaliland; a school management plugin for WordPress; Sema Kenya, a Kenyan Swahili learning platform; ' +
+      'and a load-centric accounting and analytics tool for US truck dispatchers. My work covers PHP and Laravel ' +
+      'back ends, MySQL data models, and React, Flutter and NestJS applications.',
+    skillGroups: [
+      { label: 'WordPress & CMS', skills: ['WordPress', 'PHP'] },
+      { label: 'Back End & Data', skills: ['Laravel', 'MySQL', 'NestJS'] },
+      { label: 'Front End & Mobile', skills: ['JavaScript', 'TypeScript', 'React', 'Flutter'] },
+      { label: 'Ways of Working', skills: ['AI-assisted development'] },
     ],
   },
 
   contact: {
-    whatsapp: '', // <-- ADD: your WhatsApp number with country code, digits only, e.g. '252634123456'
-    email: '', // <-- ADD: your email, e.g. 'abdallah@example.com'
+    whatsapp: '252636276247', // with country code, digits only (rendered as +252636276247)
+    email: 'cabdallejeesto@gmail.com',
     github: 'https://github.com/ABDULLAAHI-DEVELOPER',
   },
 
-  roadmap: [
-    { label: 'Done', title: 'WordPress Developer', text: 'Building websites and custom plugins, including a full School CMS plugin.', state: 'done' },
-    { label: 'Done', title: 'Vibe Coder', text: 'Shipping complete products with AI-assisted development: UNISCO and Sema Kenya.', state: 'done' },
-    { label: 'In progress', title: 'AWS Cloud Computing', text: 'Learning cloud architecture, deployment and scaling on AWS. Coming soon.', state: 'now' },
-    { label: 'Future', title: 'Cloud-native products for Africa', text: 'Scalable SaaS products that solve everyday problems in Somaliland, Somalia and East Africa.', state: 'future' },
+  expertise: [
+    {
+      icon: 'code',
+      title: 'WordPress & Plugin Engineering',
+      text: 'Custom plugins built on WordPress core APIs: custom database tables, roles and capabilities, admin screens, shortcodes and REST endpoints. My School CMS plugin runs students, teachers, classes, results and fees for five different roles in one install.',
+    },
+    {
+      icon: 'cpu',
+      title: 'AI-Assisted Full-Stack Delivery',
+      text: 'I use AI-assisted development to plan, generate and review code. Every change is held to the same standard as hand-written code: a clear specification first, readable code, and tested flows before release. This is how UNISCO, Sema Kenya and the truck accounting tool were built end to end.',
+    },
+    {
+      icon: 'database',
+      title: 'Systems Architecture & Data Modelling',
+      text: 'Each product starts with its data model: entities, relations, roles, permissions and money flows. I keep back ends layered (client, API, data, integrations) so new features attach without rewrites: NestJS and PostgreSQL for UNISCO, MySQL for Laravel and WordPress work.',
+    },
+    {
+      icon: 'flow',
+      title: 'Delivery Process',
+      text: 'Understand the problem, design, build, test, hand over. I scope the work from real workflows, keep releases small, and hand over a system with its data model, backups and admin tasks documented.',
+    },
   ],
 
   projects: [
@@ -80,6 +114,26 @@ const SITE = {
         { icon: 'dashboard', name: 'Admin Dashboard', text: 'One screen showing what needs attention: withdrawals, verifications, disputes and more.', image: 'assets/projects/unisco/module-9.webp' },
         { icon: 'hammer', name: 'Worker Types and Rates', text: 'Admins set worker types (like Kuuli and Wastaad) and their standard daily rates.', image: 'assets/projects/unisco/module-10.webp' },
       ],
+      problemSolving: [
+        'The problem: hiring for project work ran on informal networks, so owners had no way to check who they were hiring. The platform adds an admin-run verification queue where documents are checked before a worker counts as verified.',
+        'The constraints: payments run on ZAAD and eDahab mobile money rather than cards, workers use phones rather than office computers, and every payout needs a record an admin can review.',
+        'Key decision: milestones hold the money. An owner funds a milestone, the payment is held while the work runs, and the worker withdraws only after approval.',
+        'Key decision: disputes freeze the held payment until an admin resolves them, so neither side can move the money mid-conflict.',
+        'Key decision: admins define worker types (like Kuuli and Wastaad) with standard daily rates, so pricing stays consistent across projects.',
+        'The result: verification, staffing, milestone payments, disputes and withdrawals run in one system, and the admin dashboard shows everything that needs attention.',
+      ],
+      architecture: {
+        points: [
+          'Clients: a Flutter mobile app for workers and companies, and a React admin portal (Ant Design) for the operations team.',
+          'API: one NestJS service in TypeScript serves both clients; accounts sign in with phone or email.',
+          'Data: PostgreSQL holds accounts, projects, milestones, staffing, payments and disputes.',
+          'Integrations: ZAAD and eDahab for money in and out, WhatsApp for sign-up codes, email and push for notifications, AWS S3 for document and file storage.',
+          'Roles: owners, engineers, workers, companies and admins each get their own permissions inside the same system.',
+          'Trade-off: withdrawals pass through admin approval, which adds oversight on every payout at the cost of a manual step.',
+        ],
+        diagram: 'unisco',
+        caption: 'UNISCO layers: Flutter and React clients, one NestJS API, PostgreSQL, and payment, messaging and storage integrations.',
+      },
     },
     {
       id: 'school-cms',
@@ -115,6 +169,25 @@ const SITE = {
         { icon: 'wallet', name: 'Finance', text: 'Monthly fees, payments, unpaid balances and a class payment overview for cashiers.', image: 'assets/projects/school-cms/module-12.webp' },
         { icon: 'settings', name: 'Branding and Settings', text: 'School name, colours and logo, plus system settings.', image: 'assets/projects/school-cms/module-13.webp' },
       ],
+      problemSolving: [
+        'The problem: a school needs attendance, results, timetables and fees in one system, and five very different roles need different views of the same data.',
+        'The constraint: it runs as a WordPress plugin, so the stack stays PHP and MySQL and school data lives in the school\u2019s own WordPress database.',
+        'Key decision: each role gets its own dashboard. Administrators, teachers, parents, students and cashiers do not see each other\u2019s screens.',
+        'Key decision: students, attendance, results and fees get structured storage instead of generic WordPress posts, so attendance-by-date and fee-balance queries stay simple.',
+        'Key decision: bulk student registration works through CSV import, because registering students one by one does not scale for a school.',
+        'The result: one plugin covers registration, classes, attendance, results, assignments, announcements, reports and fees, with a finance view built for cashiers.',
+      ],
+      architecture: {
+        points: [
+          'Client: WordPress admin screens and front-end views, with JavaScript for interactive lists and forms.',
+          'Application layer: the plugin hooks into WordPress and registers admin pages, roles and capabilities, and its own endpoints.',
+          'Data: MySQL tables for students, classes, subjects, timetables, attendance, results, assignments, announcements and fees.',
+          'Roles: WordPress accounts map to administrator, teacher, parent, student and cashier, each limited by capabilities.',
+          'Trade-off: structured tables are more work than posts and meta, but results and fee balances need queries that generic post storage cannot answer well.',
+        ],
+        diagram: 'school-cms',
+        caption: 'School CMS layers: role dashboards on WordPress admin screens, the PHP plugin, and structured MySQL tables.',
+      },
     },
     {
       id: 'sema-kenya',
@@ -141,12 +214,90 @@ const SITE = {
         { icon: 'globe', name: 'English and Somali', text: 'The whole app works in English or Somali, with Kenyan, Sheng and coastal labels on every word.', image: 'assets/projects/sema-kenya/module-7.webp' },
         { icon: 'school', name: 'Unit Guides and Offline', text: 'Each unit has a guide with culture and grammar tips, and the app keeps working offline.', image: 'assets/projects/sema-kenya/module-8.webp' },
       ],
+      problemSolving: [
+        'The problem: mainstream Swahili courses teach a generic curriculum. Sema Kenya teaches Kenyan Swahili the way Kenyans speak it, with Kenyan, Sheng and coastal labels on every word.',
+        'The constraints: Somali-speaking learners need explanations in their own language, thousands of items need consistent audio, and learners need the app without internet.',
+        'Key decision: the whole interface works in English or Somali, so explanations never force learners through English first.',
+        'Key decision: Python audio tooling prepares the clips (over 3,000, with a male and a female Kenyan voice plus a slow mode), and GitHub Actions builds and publishes them with the app.',
+        'Key decision: the app is a PWA, so lessons, audio and unit guides keep working offline.',
+        'The result: 32 units, 208 lessons and 1,176 words and phrases from A1 to B2, published free on GitHub Pages.',
+      ],
+      architecture: {
+        points: [
+          'Client: a React and TypeScript single-page app built with Vite and installed as a PWA.',
+          'Content: the course is structured data (units, lessons, exercise items) shipped with the app so the whole path works offline.',
+          'Audio: Kenyan recordings are prepared with Python tooling and shipped as app assets, with slow-mode playback handled in the player.',
+          'Progress: lesson unlock order, XP and streaks are stored on the device.',
+          'Delivery: GitHub Actions builds and deploys the static app to GitHub Pages; no server is involved at runtime.',
+          'Trade-off: shipping content and audio inside the app makes the download bigger, but keeps every lesson available offline.',
+        ],
+        diagram: 'sema-kenya',
+        caption: 'Sema Kenya pipeline: course data and audio are built by Vite into a static PWA served from GitHub Pages.',
+      },
+    },
+    {
+      id: 'truck-accounting',
+      name: 'Truck Accounting & Analyzing',
+      short: 'A load-centric accounting and analytics tool for US truck dispatchers: one load record drives invoicing, settlements, profit and market analytics.',
+      description:
+        'Truck Accounting & Analyzing is a load-centric accounting and analytics tool for US truck dispatchers. A load is ' +
+        'entered once and everything else derives from it: driver pay, invoices and aging, settlements, expenses, factoring ' +
+        'and profit by truck, driver or broker. Market analytics cover lane rates, in/out ratios and diesel prices on an ' +
+        'offline US map. It is built with Laravel 11, MySQL, Blade, Tailwind and Alpine.js, packaged with Docker, and was ' +
+        'developed with AI assistance.',
+      tech: ['Laravel 11', 'MySQL', 'Blade', 'Tailwind', 'Alpine.js', 'Leaflet', 'Docker'],
+      github: 'https://github.com/ABDULLAAHI-DEVELOPER/truck-accounting', // <-- TODO: replace with the real repo link when the repository is up
+      demo: '',
+      screenshots: [
+        'assets/projects/truck-accounting/shot-1.webp', // loads table: lane, rate, driver, broker, status
+        'assets/projects/truck-accounting/shot-2.webp', // one load detail: money breakdown, accessorials, net margin
+        'assets/projects/truck-accounting/shot-3.webp', // drivers with per-driver pay rules (CPM or percentage)
+        'assets/projects/truck-accounting/shot-4.webp', // profit report by truck and by driver
+        'assets/projects/truck-accounting/shot-5.webp', // market intelligence: diesel price, lane rates, inbound/outbound
+        'assets/projects/truck-accounting/shot-6.webp', // rate table and offline US rate map
+        'assets/projects/truck-accounting/shot-7.webp', // invoices with aging buckets
+        'assets/projects/truck-accounting/shot-8.webp', // broker directory with ratings
+        'assets/projects/truck-accounting/shot-9.webp', // control data: demo vs real data, CSV import, JSON backup
+      ],
+      modules: [
+        { icon: 'box', name: 'Loads', text: 'Entered once; invoices, settlements, expenses and reports all derive from the load record.' },
+        { icon: 'user', name: 'Drivers and Pay Rules', text: 'Company drivers and owner-operators, each with their own pay rules.' },
+        { icon: 'star', name: 'Brokers with Ratings', text: 'Broker directory with ratings, so payment history stays with the broker.' },
+        { icon: 'file', name: 'Invoices and Aging', text: 'Invoices generated from loads, with aging to track what is outstanding.' },
+        { icon: 'repeat', name: 'Settlements', text: 'Driver settlements calculated from loads and pay rules.' },
+        { icon: 'wallet', name: 'Expenses', text: 'Costs recorded against the loads and trucks they belong to.' },
+        { icon: 'coins', name: 'Factoring', text: 'Factored invoices tracked alongside direct payments.' },
+        { icon: 'chart', name: 'Profit Analytics', text: 'Profit by truck, driver and broker, computed from the same load data.' },
+        { icon: 'globe', name: 'Market Analytics', text: 'Lane rates, in/out ratios and diesel prices.' },
+        { icon: 'map', name: 'Offline US Map', text: 'Leaflet map with rate, volume and 5-zone modes that works without internet.' },
+        { icon: 'database', name: 'Data In and Out', text: 'CSV import, JSON backup, and separate demo and real datasets.' },
+      ],
+      problemSolving: [
+        'The problem: dispatchers repeat the same load across spreadsheets for pay, invoices, expenses and reports, and the copies drift apart until the numbers stop matching.',
+        'Key decision: the load record is the single source. A load is entered once, and invoices, settlements, expenses, factoring and profit reports all derive from it.',
+        'Key decision: pay rules are per driver, because company drivers and owner-operators are paid differently.',
+        'Key decision: brokers carry ratings, so a dispatcher\u2019s history with a broker stays next to the loads that broker brings.',
+        'Key decision: the US map works offline in Leaflet with rate, volume and 5-zone modes, so lane checks do not depend on internet access.',
+        'The result: one tool covers invoicing and aging, settlements, expenses, factoring and profit by truck, driver or broker, with CSV import and JSON backup keeping the data portable.',
+      ],
+      architecture: {
+        points: [
+          'Client: server-rendered Blade pages styled with Tailwind, with Alpine.js for interactive parts and Leaflet for the offline map.',
+          'Application: Laravel 11 holds the business logic: load derivation, driver pay rules, invoice aging, settlements, factoring and analytics.',
+          'Data: MySQL stores loads, drivers, brokers, invoices, settlements, expenses and factoring records; profit per truck, driver and broker is computed from the same tables.',
+          'Integrations: CSV import brings records in, JSON backup exports the full dataset, and the app ships with demo and real datasets.',
+          'Deployment: Docker packages the app so it can run on any host.',
+          'Trade-off: server-rendered Blade with Alpine keeps the app light and simple to deploy instead of a JavaScript SPA.',
+        ],
+        diagram: 'truck-accounting',
+        caption: 'Truck Accounting layers: Blade + Alpine UI, Laravel 11 domain logic, MySQL, Docker packaging, and CSV/JSON data ports.',
+      },
     },
   ],
 };
 
 /* =========================================================================
-   DESIGN AND ANIMATION CODE (no need to edit below this line)
+   DESIGN AND BEHAVIOUR CODE (no need to edit below this line)
    ========================================================================= */
 const $ = (sel, root = document) => root.querySelector(sel);
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -180,6 +331,15 @@ const ICON_PATHS = {
   wifi: '<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>',
   layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
   target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  code: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',
+  cpu: '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+  database: '<ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v13c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8v-13"/><path d="M4 12c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8"/>',
+  flow: '<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M6.5 8 10.5 16M17.5 8 13.5 16"/>',
+  truck: '<path d="M2 7h11v9H2zM13 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
+  file: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',
+  box: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',
+  coins: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 9.8c0-1 1.1-1.6 2.5-1.6s2.5.6 2.5 1.6-1 1.4-2.5 1.7-2.5.7-2.5 1.7 1.1 1.6 2.5 1.6 2.5-.6 2.5-1.6"/>',
+  image: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 19 5.5-5.5L15 18l2.5-2.5L21 19"/>',
   whatsapp: '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.4-1.9-1.3-2.3-2.3l1-1-1-2z"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   github: '<path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.7 11.7 0 0 0-6.2 0C6.6 2.8 5.6 3.1 5.6 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
@@ -187,48 +347,142 @@ const ICON_PATHS = {
 const icon = (name, size = 22) =>
   `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name] || ICON_PATHS.layers}</svg>`;
 
+/* ---------- Lightweight architecture diagrams (inline SVG, no image files) ---------- */
+function diagram(key) {
+  const T = 'text-anchor="middle" font-family="Inter, system-ui, sans-serif"';
+  const box = (x, y, w, h, title, lines = [], accent = false) => {
+    const stroke = accent ? '#22d3ee' : 'rgba(255,255,255,.30)';
+    const fill = accent ? 'rgba(34,211,238,.07)' : 'rgba(255,255,255,.05)';
+    const base = y + (lines.length ? 20 : h / 2 + 4);
+    const ls = lines
+      .map((l, i) => `<text ${T} x="${x + w / 2}" y="${base + 15 + i * 13}" font-size="10.5" fill="#9fb0cf">${esc(l)}</text>`)
+      .join('');
+    return (
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="${accent ? 1.6 : 1}"/>` +
+      `<text ${T} x="${x + w / 2}" y="${base}" font-size="12" font-weight="600" fill="#dbe4f5">${esc(title)}</text>` +
+      ls
+    );
+  };
+  const svg = (w, h, inner) =>
+    `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" focusable="false">` +
+    `<defs><marker id="arw-${key}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">` +
+    `<path d="M0 0 10 5 0 10z" fill="rgba(34,211,238,.8)"/></marker></defs>${inner}</svg>`;
+  const arrow = (x1, y1, x2, y2) =>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(34,211,238,.55)" stroke-width="1.5" marker-end="url(#arw-${key})"/>`;
+
+  if (key === 'unisco') {
+    return svg(
+      560,
+      232,
+      box(20, 26, 170, 54, 'Flutter app', ['workers and companies']) +
+        box(20, 148, 170, 54, 'React admin portal', ['Ant Design']) +
+        box(250, 86, 130, 56, 'NestJS API', ['TypeScript'], true) +
+        box(420, 26, 120, 54, 'PostgreSQL', ['accounts, projects,', 'milestones, payments']) +
+        box(420, 130, 120, 74, 'Integrations', ['ZAAD / eDahab', 'WhatsApp / email', 'push / AWS S3']) +
+        arrow(190, 53, 250, 100) +
+        arrow(190, 175, 250, 128) +
+        arrow(380, 108, 420, 62) +
+        arrow(380, 122, 420, 160),
+    );
+  }
+  if (key === 'school-cms') {
+    return svg(
+      560,
+      286,
+      box(150, 20, 260, 56, 'Five role dashboards', ['admin - teacher - parent - student - cashier']) +
+        box(150, 112, 260, 62, 'WordPress plugin (PHP)', ['admin pages - roles and capabilities', 'AJAX / REST endpoints'], true) +
+        box(150, 212, 260, 56, 'MySQL', ['structured tables: students, classes,', 'attendance, results, fees']) +
+        arrow(280, 76, 280, 112) +
+        arrow(280, 174, 280, 212),
+    );
+  }
+  if (key === 'sema-kenya') {
+    return svg(
+      560,
+      216,
+      box(20, 30, 130, 54, 'Course data', ['32 units, 208 lessons']) +
+        box(20, 128, 130, 54, 'Audio clips', ['3,000+ Kenyan recordings']) +
+        box(215, 78, 130, 56, 'Vite build', ['React + TypeScript PWA'], true) +
+        box(400, 62, 140, 88, 'GitHub Pages', ['static hosting', 'works offline as PWA', 'progress on device']) +
+        arrow(150, 57, 215, 92) +
+        arrow(150, 155, 215, 120) +
+        arrow(345, 106, 400, 106),
+    );
+  }
+  if (key === 'truck-accounting') {
+    return svg(
+      560,
+      300,
+      box(165, 22, 230, 58, 'Blade + Tailwind + Alpine.js', ['server-rendered UI - Leaflet offline map']) +
+        box(165, 118, 230, 66, 'Laravel 11', ['load engine - pay rules', 'invoices - settlements - analytics'], true) +
+        box(165, 224, 230, 56, 'MySQL', ['loads, drivers, brokers,', 'invoices, settlements, expenses']) +
+        box(20, 124, 110, 54, 'Docker host', ['packaged app']) +
+        box(430, 124, 110, 54, 'CSV / JSON', ['import - backup']) +
+        arrow(280, 80, 280, 118) +
+        arrow(280, 184, 280, 224) +
+        arrow(130, 151, 165, 151) +
+        arrow(430, 151, 395, 151),
+    );
+  }
+  return svg(560, 120, box(180, 35, 200, 50, 'Diagram', [], true));
+}
+
 /* ---------- Fill the page from SITE ---------- */
 function renderPage() {
   const p = SITE.profile;
+  const edu = p.education;
+  const eduLine = `IT graduate, ${edu.degree} \u00b7 ${edu.year}`;
+
   $('#hero-name').textContent = p.name;
   $('#hero-location').textContent = p.location;
   $('#hero-intro').textContent = p.intro;
+  $('#hero-edu').textContent = eduLine;
   $('#hero-photo').src = p.photo;
   $('#hero-photo').alt = `Photo of ${p.name}`;
-  $('#about-text').textContent = p.about;
   $('#intro-letter').textContent = p.name.charAt(0);
   $('#logo').innerHTML = `${esc(p.name.charAt(0))}<span>.</span>`;
   $('#footer-name').textContent = p.name;
   $('#year').textContent = new Date().getFullYear();
-  $('#skills').innerHTML = p.skills.map((s) => `<span class="chip ${s.learning ? 'learning' : ''}">${esc(s.name)}</span>`).join('');
+
+  $('#about-edu').textContent = `Education: ${edu.degree} \u00b7 ${edu.year}`;
+  $('#about-text').textContent = p.about;
+  $('#skill-groups').innerHTML = p.skillGroups
+    .map(
+      (g) => `
+      <div class="skill-group">
+        <h3>${esc(g.label)}</h3>
+        <div class="chips">${g.skills.map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div>
+      </div>`,
+    )
+    .join('');
+
+  $('#expertise-grid').innerHTML = SITE.expertise
+    .map(
+      (e) => `
+      <article class="glass expertise-card reveal">
+        <span class="expertise-icon">${icon(e.icon, 24)}</span>
+        <h3>${esc(e.title)}</h3>
+        <p>${esc(e.text)}</p>
+      </article>`,
+    )
+    .join('');
 
   $('#project-grid').innerHTML = SITE.projects
-    .map(
-      (pr, i) => `
-      <button class="glass project-card reveal" data-project="${esc(pr.id)}" style="transition-delay:${i * 90}ms" aria-label="Open ${esc(pr.name)} details">
-        <div class="project-cover"><img src="${esc(pr.screenshots[0])}" alt="${esc(pr.name)} screenshot" loading="lazy" decoding="async" /></div>
+    .map((pr) => {
+      const cover = pr.screenshots.length
+        ? `<img src="${esc(pr.screenshots[0])}" alt="${esc(pr.name)} screenshot" width="1600" height="1000" loading="lazy" decoding="async" />`
+        : `<div class="cover-empty">${icon(pr.id === 'truck-accounting' ? 'truck' : 'image', 42)}<span>Screenshots coming soon</span></div>`;
+      return `
+      <button class="glass project-card reveal" data-project="${esc(pr.id)}" aria-label="Open ${esc(pr.name)} details">
+        <div class="project-cover">${cover}</div>
         <div class="project-body">
           <h3>${esc(pr.name)}</h3>
           <p>${esc(pr.short)}</p>
           <div class="tags">${pr.tech.slice(0, 4).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
-          <div class="project-open">View details &rarr;</div>
+          <div class="project-open">View details <span aria-hidden="true">&rarr;</span></div>
         </div>
-      </button>`,
-    )
-    .join('');
-
-  $('#timeline').innerHTML = SITE.roadmap
-    .map(
-      (r) => `
-      <li class="tl-item ${esc(r.state)} reveal">
-        <span class="tl-dot"></span>
-        <div class="glass tl-card">
-          <span class="tl-label">${esc(r.label)}</span>
-          <h3>${esc(r.title)}</h3>
-          <p>${esc(r.text)}</p>
-        </div>
-      </li>`,
-    )
+      </button>`;
+    })
     .join('');
 
   const c = SITE.contact;
@@ -248,19 +502,19 @@ function renderPage() {
     .join('');
 }
 
-/* ---------- Typing and deleting title ---------- */
+/* ---------- Rotating titles ---------- */
 function startTyping() {
   const el = $('#typing');
-  const words = SITE.profile.typing;
-  if (reduceMotion) return void (el.textContent = words[0]);
+  const words = SITE.profile.titles;
+  if (reduceMotion || !words.length) return void (el.textContent = words[0] || '');
   let w = 0, i = 0, deleting = false;
   const tick = () => {
     const word = words[w];
     i += deleting ? -1 : 1;
     el.textContent = word.slice(0, i);
-    let delay = deleting ? 40 : 85;
-    if (!deleting && i === word.length) { deleting = true; delay = 1600; }
-    else if (deleting && i === 0) { deleting = false; w = (w + 1) % words.length; delay = 350; }
+    let delay = deleting ? 38 : 80;
+    if (!deleting && i === word.length) { deleting = true; delay = 1700; }
+    else if (deleting && i === 0) { deleting = false; w = (w + 1) % words.length; delay = 380; }
     setTimeout(tick, delay);
   };
   tick();
@@ -268,11 +522,13 @@ function startTyping() {
 
 /* ---------- Fade and slide in on scroll ---------- */
 function startReveal() {
+  const els = document.querySelectorAll('.reveal');
+  if (reduceMotion || !('IntersectionObserver' in window)) return void els.forEach((el) => el.classList.add('in'));
   const io = new IntersectionObserver(
     (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
-    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+    { threshold: 0.1, rootMargin: '0px 0px -32px 0px' },
   );
-  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  els.forEach((el) => io.observe(el));
 }
 
 /* ---------- Sticky navbar, active link and mobile menu ---------- */
@@ -280,8 +536,9 @@ function startNav() {
   const nav = $('#nav');
   const links = [...document.querySelectorAll('#nav-links a')];
   const menuBtn = $('#menu-btn');
+  const closeMenu = () => { menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'Open menu'); $('#nav-links').classList.remove('open'); };
   const onScroll = () => {
-    nav.classList.toggle('scrolled', window.scrollY > 20);
+    nav.classList.toggle('scrolled', window.scrollY > 16);
     let current = '';
     for (const a of links) {
       const sec = document.querySelector(a.getAttribute('href'));
@@ -294,26 +551,28 @@ function startNav() {
   menuBtn.addEventListener('click', () => {
     const open = menuBtn.getAttribute('aria-expanded') !== 'true';
     menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     $('#nav-links').classList.toggle('open', open);
   });
-  links.forEach((a) => a.addEventListener('click', () => { menuBtn.setAttribute('aria-expanded', 'false'); $('#nav-links').classList.remove('open'); }));
+  links.forEach((a) => a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#nav-links').classList.contains('open')) closeMenu(); });
 }
 
-/* ---------- Floating particles (background) ---------- */
+/* ---------- Faint background particles (desktop only, very slow) ---------- */
 function startParticles() {
-  if (reduceMotion) return;
+  if (reduceMotion || !finePointer) return;
   const cv = $('#particles');
   const ctx = cv.getContext('2d');
   let w, h, parts;
   const resize = () => {
     w = cv.width = window.innerWidth * devicePixelRatio;
     h = cv.height = window.innerHeight * devicePixelRatio;
-    const n = Math.min(70, Math.floor(window.innerWidth / 18));
-    parts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3, r: Math.random() * 1.6 + 0.6 }));
+    const n = Math.min(36, Math.floor(window.innerWidth / 34));
+    parts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.09, vy: (Math.random() - 0.5) * 0.09, r: Math.random() * 1.4 + 0.5 }));
   };
   resize();
   window.addEventListener('resize', resize);
-  const link = 120 * devicePixelRatio;
+  const link = 110 * devicePixelRatio;
   const draw = () => {
     if (!document.hidden) {
       ctx.clearRect(0, 0, w, h);
@@ -322,14 +581,14 @@ function startParticles() {
         p.y = (p.y + p.vy + h) % h;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r * devicePixelRatio, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(140, 220, 255, 0.55)';
+        ctx.fillStyle = 'rgba(140, 210, 255, 0.16)';
         ctx.fill();
       }
       for (let i = 0; i < parts.length; i++)
         for (let j = i + 1; j < parts.length; j++) {
           const dx = parts[i].x - parts[j].x, dy = parts[i].y - parts[j].y, d = Math.hypot(dx, dy);
           if (d < link) {
-            ctx.strokeStyle = `rgba(120, 160, 255, ${0.12 * (1 - d / link)})`;
+            ctx.strokeStyle = `rgba(120, 160, 255, ${0.05 * (1 - d / link)})`;
             ctx.beginPath(); ctx.moveTo(parts[i].x, parts[i].y); ctx.lineTo(parts[j].x, parts[j].y); ctx.stroke();
           }
         }
@@ -339,35 +598,7 @@ function startParticles() {
   draw();
 }
 
-/* ---------- Glowing cursor trail (mouse only) ---------- */
-function startCursorTrail() {
-  if (reduceMotion || !finePointer) return;
-  const cv = $('#cursor-trail');
-  const ctx = cv.getContext('2d');
-  const pts = [];
-  const resize = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; };
-  resize();
-  window.addEventListener('resize', resize);
-  window.addEventListener('mousemove', (e) => pts.push({ x: e.clientX * devicePixelRatio, y: e.clientY * devicePixelRatio, life: 1 }), { passive: true });
-  const draw = () => {
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    for (let i = pts.length - 1; i >= 0; i--) {
-      const p = pts[i];
-      p.life -= 0.035;
-      if (p.life <= 0) { pts.splice(i, 1); continue; }
-      const r = 10 * p.life * devicePixelRatio;
-      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
-      g.addColorStop(0, `rgba(34, 211, 238, ${0.55 * p.life})`);
-      g.addColorStop(1, 'rgba(168, 85, 247, 0)');
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
-    }
-    requestAnimationFrame(draw);
-  };
-  draw();
-}
-
-/* ---------- 3D tilt and mouse-follow glow on project cards ---------- */
+/* ---------- Very subtle tilt on project cards (mouse only) ---------- */
 function startTilt() {
   if (reduceMotion || !finePointer) return;
   document.querySelectorAll('.project-card').forEach((card) => {
@@ -376,106 +607,185 @@ function startTilt() {
       const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       card.style.setProperty('--mx', `${x * 100}%`);
       card.style.setProperty('--my', `${y * 100}%`);
-      card.style.transform = `rotateX(${(0.5 - y) * 10}deg) rotateY(${(x - 0.5) * 12}deg) translateY(-4px)`;
+      card.style.transform = `rotateX(${(0.5 - y) * 3}deg) rotateY(${(x - 0.5) * 3}deg) translateY(-2px)`;
     });
     card.addEventListener('mouseleave', () => (card.style.transform = ''));
   });
 }
 
-/* ---------- Magnetic buttons ---------- */
-function startMagnetic(root = document) {
-  if (reduceMotion || !finePointer) return;
-  root.querySelectorAll('.magnetic').forEach((b) => {
-    b.addEventListener('mousemove', (e) => {
-      const r = b.getBoundingClientRect();
-      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
-    });
-    b.addEventListener('mouseleave', () => (b.style.transform = ''));
-  });
-}
-
-/* ---------- Project detail modal, gallery and zoom ---------- */
+/* ---------- Project modal: 4 accessible tabs, gallery, modules, zoom ---------- */
 const modal = $('#modal');
 const panel = $('#modal-panel');
+const TAB_KEYS = ['overview', 'problem-solving', 'architecture', 'screenshots'];
+const TAB_LABELS = { overview: 'Overview', 'problem-solving': 'Problem Solving', architecture: 'Architecture', screenshots: 'Screenshots & Modules' };
+const HASH_RE = /^#project\/([a-z0-9-]+)(?:\/([a-z-]+))?$/;
+
+let currentProject = null;
+let currentTab = 'overview';
 let gallery = { shots: [], i: 0 };
 let lastFocus = null;
 
-function openProject(id, push = true) {
-  const pr = SITE.projects.find((p) => p.id === id);
-  if (!pr) return;
-  lastFocus = document.activeElement;
+function setHash(url, push) {
+  if (location.hash === url) return;
+  try { push ? history.pushState(null, '', url) : history.replaceState(null, '', url); }
+  catch { location.hash = url; } // fallback for environments that block history API
+}
+
+function actionButtons(pr, compact = false) {
+  const btn = (href, label, primary) =>
+    href ? `<a class="btn ${primary ? 'btn-primary' : 'btn-ghost'} btn-small" href="${esc(href)}" target="_blank" rel="noopener">${label}</a>` : '';
+  return (
+    btn(pr.demo, 'Live Demo', true) +
+    btn(pr.github, `${icon('github', 18)} View on GitHub`, !pr.demo)
+  );
+}
+
+function pointsList(items, numbered = false) {
+  return `<ul class="point-list${numbered ? ' numbered' : ''}">${items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
+}
+
+function shotsMarkup(pr) {
+  if (!pr.screenshots.length) {
+    return `
+      <div class="shots-empty">
+        ${icon('image', 36)}
+        <p><strong>Screenshots coming soon</strong></p>
+        <p>Images for this project will be added here.</p>
+      </div>`;
+  }
   gallery = { shots: pr.screenshots, i: 0 };
-  const btn = (href, label, primary) => (href ? `<a class="btn ${primary ? 'btn-primary' : 'btn-ghost'} btn-small magnetic" href="${esc(href)}" target="_blank" rel="noopener">${label}</a>` : '');
-  panel.innerHTML = `
-    <div class="modal-top">
-      <button class="btn btn-ghost btn-small magnetic" data-close>&larr; Back to Projects</button>
-    </div>
-    <div class="modal-head">
-      <h2 id="modal-title" class="name-gradient">${esc(pr.name)}</h2>
-      <p>${esc(pr.description)}</p>
-      <div class="tags">${pr.tech.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
-    </div>
-    <div class="modal-actions" style="margin-top:1.2rem">
-      ${btn(pr.demo, 'Live Demo', true)}${btn(pr.github, `${icon('github', 18)} View on GitHub`, !pr.demo)}
-    </div>
-    <h3><span>Screenshots</span></h3>
+  return `
     <div class="gallery-main">
-      <img id="gal-img" src="${esc(pr.screenshots[0])}" alt="${esc(pr.name)} screenshot 1" />
+      <img id="gal-img" src="${esc(pr.screenshots[0])}" alt="${esc(pr.name)} screenshot 1" width="1600" height="1000" loading="lazy" decoding="async" />
       <button class="gal-btn gal-prev" aria-label="Previous screenshot">&#8249;</button>
       <button class="gal-btn gal-next" aria-label="Next screenshot">&#8250;</button>
       <span class="gal-count" id="gal-count">1 / ${pr.screenshots.length}</span>
     </div>
     <div class="thumbs" id="thumbs">
-      ${pr.screenshots.map((s, i) => `<button class="${i === 0 ? 'active' : ''}" data-shot="${i}" aria-label="Show screenshot ${i + 1}"><img src="${esc(s)}" alt="" loading="lazy" decoding="async" /></button>`).join('')}
-    </div>
-    <h3>Modules and <span>Features</span></h3>
-    <div class="modules">
-      ${pr.modules
-        .map(
-          (m, i) => `
-        <div class="glass module" style="--i:${i}">
-          <div>
-            <div class="module-icon">${icon(m.icon)}</div>
-            <h4>${esc(m.name)}</h4>
-            <p>${esc(m.text)}</p>
-          </div>
-          <img src="${esc(m.image)}" alt="${esc(m.name)} screenshot" loading="lazy" decoding="async" data-zoom />
-        </div>`,
-        )
+      ${pr.screenshots
+        .map((s, i) => `<button class="${i === 0 ? 'active' : ''}" data-shot="${i}" aria-label="Show screenshot ${i + 1}"><img src="${esc(s)}" alt="" width="320" height="200" loading="lazy" decoding="async" /></button>`)
         .join('')}
-    </div>
-    <div class="modal-top" style="margin-top:2rem">
-      <button class="btn btn-ghost btn-small magnetic" data-close>&larr; Back to Projects</button>
-      <div class="modal-actions" style="margin:0">${btn(pr.demo, 'Live Demo', true)}${btn(pr.github, 'View on GitHub', !pr.demo)}</div>
     </div>`;
+}
+
+function moduleMarkup(pr) {
+  if (!pr.modules.length) return '';
+  return `<h3 class="panel-h">Modules and Features</h3><div class="modules">${pr.modules
+    .map(
+      (m, i) => `
+      <div class="glass module ${m.image ? '' : 'no-img'}">
+        <div class="module-text">
+          <div class="module-icon">${icon(m.icon)}</div>
+          <h4>${esc(m.name)}</h4>
+          <p>${esc(m.text)}</p>
+        </div>
+        ${m.image ? `<img src="${esc(m.image)}" alt="${esc(m.name)} screenshot" width="400" height="300" loading="lazy" decoding="async" data-zoom />` : ''}
+      </div>`,
+    )
+    .join('')}</div>`;
+}
+
+function buildModal(pr) {
+  const tabBtn = (key, active) =>
+    `<button class="tab" role="tab" id="tab-${key}" aria-controls="panel-${key}" aria-selected="${active}" tabindex="${active ? 0 : -1}" data-tab="${key}">${TAB_LABELS[key]}</button>`;
+
+  const overviewPanel = `
+    <p class="panel-lead">${esc(pr.description)}</p>
+    <div class="tags panel-tags">${pr.tech.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+    <div class="modal-actions">${actionButtons(pr)}</div>`;
+
+  const problemPanel = pointsList(pr.problemSolving, true);
+
+  const archPanel = `
+    <div class="arch-grid">
+      ${pointsList(pr.architecture.points)}
+      <figure class="arch-figure">
+        ${diagram(pr.architecture.diagram)}
+        <figcaption>${esc(pr.architecture.caption)}</figcaption>
+      </figure>
+    </div>`;
+
+  const shotsPanel = `${shotsMarkup(pr)}${moduleMarkup(pr)}`;
+
+  return `
+    <div class="modal-top">
+      <button class="btn btn-ghost btn-small" data-close>&larr; Back to Projects</button>
+    </div>
+    <div class="modal-head">
+      <h2 id="modal-title">${esc(pr.name)}</h2>
+      <p class="modal-short">${esc(pr.short)}</p>
+    </div>
+    <div class="tablist" role="tablist" aria-label="${esc(pr.name)} details">
+      ${tabBtn('overview', true)}${tabBtn('problem-solving', false)}${tabBtn('architecture', false)}${tabBtn('screenshots', false)}
+    </div>
+    <div class="tabpanel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0" data-panel="overview">${overviewPanel}</div>
+    <div class="tabpanel" role="tabpanel" id="panel-problem-solving" aria-labelledby="tab-problem-solving" tabindex="0" data-panel="problem-solving" hidden>${problemPanel}</div>
+    <div class="tabpanel" role="tabpanel" id="panel-architecture" aria-labelledby="tab-architecture" tabindex="0" data-panel="architecture" hidden>${archPanel}</div>
+    <div class="tabpanel" role="tabpanel" id="panel-screenshots" aria-labelledby="tab-screenshots" tabindex="0" data-panel="screenshots" hidden>${shotsPanel}</div>
+    <div class="modal-top modal-end">
+      <button class="btn btn-ghost btn-small" data-close>&larr; Back to Projects</button>
+      <div class="modal-actions modal-actions-end">${actionButtons(pr)}</div>
+    </div>`;
+}
+
+function openProject(id, tab = 'overview', push = true) {
+  const pr = SITE.projects.find((p) => p.id === id);
+  if (!pr) return;
+  const tabGiven = TAB_KEYS.includes(tab);
+  const sameOpen = !modal.hidden && currentProject && currentProject.id === id;
+  if (sameOpen) {
+    setTab(tabGiven ? tab : 'overview');
+    if (push) setHash(tabGiven ? `#project/${id}/${currentTab}` : `#project/${id}`, true);
+    return;
+  }
+  lastFocus = document.activeElement;
+  currentProject = pr;
+  currentTab = 'overview';
+  panel.innerHTML = buildModal(pr);
   modal.hidden = false;
   document.body.classList.add('locked');
   panel.scrollTop = 0;
   requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add('open')));
-  startMagnetic(panel);
-  panel.querySelector('[data-close]').focus();
-  if (push) history.pushState({ project: id }, '', `#project/${id}`);
+  setTab(tabGiven ? tab : 'overview');
+  panel.querySelector('[role="tab"][aria-selected="true"]')?.focus();
+  if (push) setHash(tabGiven ? `#project/${id}/${currentTab}` : `#project/${id}`, true);
 }
 
 function closeProject(push = true) {
   if (modal.hidden) return;
   modal.classList.remove('open');
   document.body.classList.remove('locked');
-  setTimeout(() => { modal.hidden = true; panel.innerHTML = ''; }, 420);
-  if (push) history.pushState(null, '', '#projects');
+  const clear = () => { modal.hidden = true; panel.innerHTML = ''; currentProject = null; currentTab = 'overview'; };
+  if (reduceMotion) clear(); else setTimeout(clear, 280);
+  if (push) setHash('#projects', true);
   lastFocus?.focus();
+}
+
+function setTab(key, opts = {}) {
+  if (!TAB_KEYS.includes(key)) key = 'overview';
+  currentTab = key;
+  panel.querySelectorAll('[role="tab"]').forEach((t) => {
+    const active = t.dataset.tab === key;
+    t.setAttribute('aria-selected', String(active));
+    t.tabIndex = active ? 0 : -1;
+  });
+  panel.querySelectorAll('[role="tabpanel"]').forEach((pn) => { pn.hidden = pn.dataset.panel !== key; });
+  if (opts.focusTab) panel.querySelector(`[role="tab"][data-tab="${key}"]`)?.focus();
+  if (opts.updateHash && currentProject) setHash(`#project/${currentProject.id}/${key}`, false);
 }
 
 function showShot(i) {
   const n = gallery.shots.length;
+  if (!n) return;
   gallery.i = (i + n) % n;
   const img = $('#gal-img');
-  img.classList.add('fading');
-  setTimeout(() => {
+  const swap = () => {
     img.src = gallery.shots[gallery.i];
     img.alt = `Screenshot ${gallery.i + 1}`;
     img.classList.remove('fading');
-  }, 180);
+  };
+  if (reduceMotion) swap();
+  else { img.classList.add('fading'); setTimeout(swap, 130); }
   $('#gal-count').textContent = `${gallery.i + 1} / ${n}`;
   document.querySelectorAll('#thumbs button').forEach((b, k) => b.classList.toggle('active', k === gallery.i));
 }
@@ -487,35 +797,67 @@ function zoom(src, alt) {
   lb.hidden = false;
 }
 
+function syncFromHash() {
+  const m = location.hash.match(HASH_RE);
+  if (m && SITE.projects.some((p) => p.id === m[1])) {
+    const tab = TAB_KEYS.includes(m[2]) ? m[2] : 'overview';
+    if (!modal.hidden && currentProject && currentProject.id === m[1]) setTab(tab);
+    else openProject(m[1], tab, false);
+  } else if (!modal.hidden) closeProject(false);
+}
+
 function startModal() {
   $('#project-grid').addEventListener('click', (e) => {
     const card = e.target.closest('[data-project]');
     if (card) openProject(card.dataset.project);
   });
+
   modal.addEventListener('click', (e) => {
     if (e.target.closest('[data-close]')) return closeProject();
+    const tab = e.target.closest('[data-tab]');
+    if (tab) return setTab(tab.dataset.tab, { updateHash: true, focusTab: true });
     if (e.target.closest('.gal-prev')) return showShot(gallery.i - 1);
     if (e.target.closest('.gal-next')) return showShot(gallery.i + 1);
     const th = e.target.closest('[data-shot]');
     if (th) return showShot(Number(th.dataset.shot));
     if (e.target.id === 'gal-img' || e.target.matches('[data-zoom]')) return zoom(e.target.src, e.target.alt);
   });
-  $('#lightbox').addEventListener('click', () => ($('#lightbox').hidden = true));
+
+  // Keyboard: tabs use arrows/Home/End on the tablist; gallery uses arrows elsewhere; Escape closes.
+  modal.addEventListener('keydown', (e) => {
+    if (e.target.closest('[role="tablist"]') && ['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) {
+      e.preventDefault();
+      const idx = TAB_KEYS.indexOf(currentTab);
+      const next = e.key === 'ArrowRight' ? (idx + 1) % TAB_KEYS.length
+        : e.key === 'ArrowLeft' ? (idx - 1 + TAB_KEYS.length) % TAB_KEYS.length
+        : e.key === 'Home' ? 0
+        : TAB_KEYS.length - 1;
+      setTab(TAB_KEYS[next], { focusTab: true, updateHash: true });
+    }
+  });
+
   document.addEventListener('keydown', (e) => {
     if (!$('#lightbox').hidden) { if (e.key === 'Escape') $('#lightbox').hidden = true; return; }
     if (modal.hidden) return;
-    if (e.key === 'Escape') closeProject();
-    if (e.key === 'ArrowRight') showShot(gallery.i + 1);
-    if (e.key === 'ArrowLeft') showShot(gallery.i - 1);
+    if (e.key === 'Escape') return closeProject();
+    if (e.key === 'ArrowRight' && currentTab === 'screenshots' && !e.target.closest('[role="tablist"]')) showShot(gallery.i + 1);
+    if (e.key === 'ArrowLeft' && currentTab === 'screenshots' && !e.target.closest('[role="tablist"]')) showShot(gallery.i - 1);
+    if (e.key === 'Tab') {
+      const focusables = [...panel.querySelectorAll('a[href], button:not([disabled]), input, textarea, [tabindex]:not([tabindex="-1"])')]
+        .filter((el) => !el.closest('[hidden]') && el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
   });
-  // Browser back button closes the project view; a #project/<id> link opens it directly
-  window.addEventListener('popstate', () => {
-    const m = location.hash.match(/^#project\/(.+)$/);
-    if (m) openProject(m[1], false);
-    else closeProject(false);
-  });
-  const m = location.hash.match(/^#project\/(.+)$/);
-  if (m) openProject(m[1], false);
+
+  $('#lightbox').addEventListener('click', () => ($('#lightbox').hidden = true));
+
+  // Deep links: #project/<id> and #project/<id>/<tab>. Browser back/forward stays in sync.
+  window.addEventListener('popstate', syncFromHash);
+  window.addEventListener('hashchange', syncFromHash);
+  syncFromHash();
 }
 
 /* ---------- Contact form: opens WhatsApp or email with the message ---------- */
@@ -545,14 +887,12 @@ renderPage();
 startNav();
 startReveal();
 startTilt();
-startMagnetic();
 startModal();
 startContact();
 startParticles();
-startCursorTrail();
-// The intro plays for about a second, without waiting for every image or font to download
+// The intro clears in under a second and does not wait for images or fonts.
 setTimeout(() => {
   $('#intro').classList.add('done');
   document.body.classList.add('loaded');
   startTyping();
-}, reduceMotion ? 0 : 1100);
+}, reduceMotion ? 0 : 480);
