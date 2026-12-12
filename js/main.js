@@ -35,7 +35,7 @@ const SITE = {
       'with AI-assisted development, from first design to hand-over.',
     education: {
       degree: 'BIT, Amoud University',
-      year: '[CONFIRM: graduation year]', // <-- CONFIRM: replace with your graduation year, e.g. '2024'
+      year: '2026', // <-- CONFIRM: replace with your graduation year, e.g. '2024'
     },
     about:
       'I am an IT graduate of Amoud University based in Nairobi, Kenya. I build WordPress plugins and websites, ' +
