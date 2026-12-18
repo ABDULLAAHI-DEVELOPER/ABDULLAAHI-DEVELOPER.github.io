@@ -5,8 +5,7 @@
 
    - profile: name, location, photo, rotating titles, intro, about text,
      education, skill groups.
-   - education.year: the only missing fact on the page — replace the
-     [CONFIRM: graduation year] marker with your real year, e.g. '2024'.
+   - education.year: 2026 (graduation year, shown in the hero and About).
    - contact: WhatsApp number (digits only, with country code), email,
      GitHub link. An empty link ('') hides its button.
    - expertise: the four cards in the Expertise section.
@@ -18,6 +17,16 @@
      "Screenshots coming soon" state instead of broken images.
    - Modules only need an "image" if a screenshot exists for them;
      without one the card renders without an image (no broken images).
+   - thesis: the graduation project, shown as one featured card in its own
+     "Thesis Project" section (below Projects) and opening the same modal
+     with its own tab labels (tabLabels). github stays empty until the
+     repository is up: the "View on GitHub" button then renders disabled
+     with a "Repository coming soon" tooltip. demo is optional: a "Live
+     Demo" button appears only when it holds a real URL. Screenshots
+     dropped into assets/projects/thesis/ as shot-1.webp ...
+     shot-8.webp are detected automatically (no code edit needed).
+     thesis.logo is the app icon shown as the card cover until shot-1.webp
+     exists, then the first screenshot takes over.
 
    Module icons you can use: user, users, shield, briefcase, folder, hammer,
    star, wallet, chat, bell, chart, dashboard, settings, book, calendar,
@@ -35,7 +44,7 @@ const SITE = {
       'with AI-assisted development, from first design to hand-over.',
     education: {
       degree: 'BIT, Amoud University',
-      year: '2026', // <-- CONFIRM: replace with your graduation year, e.g. '2024'
+      year: '2026',
     },
     about:
       'I am an IT graduate of Amoud University based in Nairobi, Kenya. I build WordPress plugins and websites, ' +
@@ -55,7 +64,7 @@ const SITE = {
   contact: {
     whatsapp: '252636276247', // with country code, digits only (rendered as +252636276247)
     email: 'cabdallejeesto@gmail.com',
-    github: 'https://github.com/ABDULLAAHI-DEVELOPER',
+    github: 'https://github.com/',
   },
 
   expertise: [
@@ -197,8 +206,8 @@ const SITE = {
         'Sema Kenya teaches Kenyan Swahili the way Kenyans speak it, from beginner (A1) to upper intermediate (B2): 32 units, ' +
         '208 lessons and 1,176 words and phrases, with explanations in English or Somali and over 3,000 recorded audio clips.',
       tech: ['React', 'TypeScript', 'Vite', 'PWA', 'Python (audio)', 'GitHub Actions'],
-      github: 'https://github.com/ABDULLAAHI-DEVELOPER/sema-kenya',
-      demo: 'https://abdullaahi-developer.github.io/sema-kenya/',
+      github: 'https://github.com//sema-kenya',
+      demo: 'https://.github.io/sema-kenya/',
       screenshots: [
         'assets/projects/sema-kenya/shot-1.webp', // welcome, learning path, new word
         'assets/projects/sema-kenya/shot-2.webp', // exercise, conversation, story
@@ -246,7 +255,7 @@ const SITE = {
         'offline US map. It is built with Laravel 11, MySQL, Blade, Tailwind and Alpine.js, packaged with Docker, and was ' +
         'developed with AI assistance.',
       tech: ['Laravel 11', 'MySQL', 'Blade', 'Tailwind', 'Alpine.js', 'Leaflet', 'Docker'],
-      github: 'https://github.com/ABDULLAAHI-DEVELOPER/truck-accounting', // <-- TODO: replace with the real repo link when the repository is up
+      github: 'https://github.com//truck-accounting', // <-- TODO: replace with the real repo link when the repository is up
       demo: '',
       screenshots: [
         'assets/projects/truck-accounting/shot-1.webp', // loads table: lane, rate, driver, broker, status
@@ -294,6 +303,94 @@ const SITE = {
       },
     },
   ],
+
+  /* ---- Thesis (graduation project) -------------------------------------
+     One featured card in the "Thesis Project" section; opens the same
+     modal as the projects above, with its own tabs.
+     - github: while it is empty, every "View on GitHub" button renders
+       disabled with the tooltip "Repository coming soon".
+       [CONFIRM: GitHub repository URL] — paste the real repository URL
+       here to enable them all at once.
+     - demo: optional. [CONFIRM: live demo URL, optional] — paste a real
+       URL here and a "Live Demo" button appears on the card and in the
+       modal; leave '' to hide it.
+     - pdf: optional. Set a link (e.g. 'assets/projects/thesis/thesis.pdf')
+       to show a "Read the thesis (PDF)" button. Leave '' to hide it.
+     - tabLabels: the thesis tabs. The keys are also the deep-link slugs:
+       #project/thesis, #project/thesis/problem-objectives,
+       #project/thesis/methodology, #project/thesis/modules-screenshots.
+     - screenshots: leave empty. Files named shot-1.webp ... shot-8.webp in
+       materialsFolder are auto-detected when the modal opens, and shot-1
+       becomes the card cover. A manual list here always wins.
+     - logo: the app icon (assets/projects/thesis/logo.webp). It shows as the
+       card cover while there are no screenshots; the first real screenshot
+       (shot-1.webp) replaces it automatically. */
+  thesis: {
+    id: 'thesis',
+    thesis: true, // flags this entry as the graduation project card
+    badge: 'Graduation Project',
+    name: 'Digital Health & Fitness: A Case of Fitness Knowledge in Borama Town',
+    short:
+      'A web platform that brings health and fitness information together in one place, in English ' +
+      'and Somali. Graduation project for the BIT program at Amoud University, 2026.',
+    description:
+      'Digital Health & Fitness is a web-based platform built as the graduation project for the ' +
+      'Bachelor of Information Technology program at Amoud University, Faculty of Computing and ' +
+      'ICT (2026). It presents health and fitness information in one place, in English and Somali, ' +
+      'for beginners and young people in Borama Town, Somaliland. The front end is responsive HTML, ' +
+      'CSS and JavaScript; the back end is PHP 7+ (authentication, data processing, language ' +
+      'switching, content management) with a MySQL database, served by Apache (XAMPP/WAMP/LAMP). ' +
+      'The project shows web application development with PHP and MySQL, bilingual interface design, ' +
+      'requirements analysis, system design (DFD, ERD, class diagram), database design and project ' +
+      'documentation. Future work described in the book: video tutorials, personalised workout ' +
+      'plans, calorie and nutrition tracking, mobile apps, trainer consultation, progress tracking ' +
+      'and analytics, and wearable integration.',
+    tech: ['PHP', 'MySQL', 'JavaScript', 'Bilingual (English/Somali)', 'Prototyping'],
+    github: '', // [CONFIRM: GitHub repository URL] paste the real repository URL here to enable the GitHub buttons
+    demo: '', // [CONFIRM: live demo URL, optional] paste a real URL here to show a "Live Demo" button
+    pdf: '', // <-- optional: link to the thesis PDF to show a "Read the thesis (PDF)" button
+    tabLabels: {
+      overview: 'Overview',
+      'problem-objectives': 'Problem & Objectives',
+      methodology: 'Methodology & Design',
+      'modules-screenshots': 'Modules & Screenshots',
+    },
+    materialsFolder: 'assets/projects/thesis/',
+    materialsMax: 8, // shot-1.webp ... shot-8.webp are auto-detected
+    logo: 'assets/projects/thesis/logo.webp', // app icon: card cover until the first screenshot exists
+    screenshots: [], // stays empty until files are added (auto-detected)
+    modules: [
+      { icon: 'user', name: 'User Registration', text: 'New visitors register an account with their details before using the platform.' },
+      { icon: 'shield', name: 'User Login', text: 'Registered users sign in with their credentials to reach the content.' },
+      { icon: 'layers', name: 'Exercise Content', text: 'Health and fitness information grouped into categories such as strength, cardio and flexibility.' },
+      { icon: 'globe', name: 'Language Switching', text: 'The whole interface switches between English and Somali.' },
+      { icon: 'star', name: 'Feedback and Rating', text: 'Users rate the content and leave feedback about it.' },
+      { icon: 'chat', name: 'Comments', text: 'A comments section where users share their experiences with the content.' },
+      { icon: 'dashboard', name: 'Administrator', text: 'Manages exercises and health content, users, comments and feedback, with a dashboard.' },
+    ],
+    problemSolving: [
+      'The problem: there is no reliable single place for health and fitness information in the Somali language, and much of the content online is unverified.',
+      'The problem: readers cannot tell which exercises suit their age, gender or fitness level, and existing sources give them no feedback or rating features for sharing experiences.',
+      'The main objective: design and implement a digital system that gives information about health and physical fitness to improve public awareness of healthy living.',
+      'Specific objectives: present the types of sports and exercises; switch the interface between English and Somali; add a feedback and rating system; add a comments section; encourage the use of technology for a healthy lifestyle.',
+      'Challenge solved: verifying reliable health content, so the information on the platform can be trusted.',
+      'Challenge solved: a bilingual English and Somali interface kept consistent across all pages.',
+      'Challenge solved: database connection and input validation.',
+      'Challenge solved: a responsive layout that works on phones and computers.',
+    ],
+    architecture: {
+      points: [
+        'Method: the Prototyping SDLC model, chosen because early user feedback shapes the layout, content and usability of the system.',
+        'Requirements: gathered through interviews with young people, sports enthusiasts and community members, and through online and paper questionnaires.', // [CONFIRM: survey and interview sample size, optional]
+        'Design: the system was planned with a data flow diagram (DFD), an entity-relationship diagram (ERD) and a class diagram.',
+        'Architecture: three parts - a browser front end (responsive HTML, CSS and JavaScript), a PHP 7+ back end (authentication, data processing, language switching, content management) and a MySQL database, served by Apache (XAMPP/WAMP/LAMP).',
+        'Security requirements: encrypted passwords, protection against SQL injection and XSS, secure sessions, and role-based access for users and the administrator.',
+        'Testing: unit, integration, system and acceptance testing are described in the book as the planned approach, with a parallel changeover to the new system.', // [CONFIRM: key findings from testing, optional]
+      ],
+      diagram: 'thesis',
+      caption: 'Three-part architecture: a responsive browser front end, a PHP 7+ back end and a MySQL database, served by Apache (XAMPP/WAMP/LAMP).',
+    },
+  },
 };
 
 /* =========================================================================
@@ -424,6 +521,19 @@ function diagram(key) {
         arrow(430, 151, 395, 151),
     );
   }
+  if (key === 'thesis') {
+    return svg(
+      560,
+      300,
+      box(165, 22, 230, 60, 'Browser front end', ['responsive HTML - CSS - JS', 'English / Somali interface']) +
+        box(165, 120, 230, 66, 'PHP 7+ back end', ['authentication - processing', 'language switching - content'], true) +
+        box(165, 224, 230, 56, 'MySQL database', ['users, exercises, ratings,', 'feedback, comments']) +
+        box(420, 126, 120, 54, 'Apache', ['XAMPP / WAMP / LAMP']) +
+        arrow(280, 82, 280, 120) +
+        arrow(280, 186, 280, 224) +
+        arrow(420, 153, 395, 153),
+    );
+  }
   return svg(560, 120, box(180, 35, 200, 50, 'Diagram', [], true));
 }
 
@@ -485,6 +595,10 @@ function renderPage() {
     })
     .join('');
 
+  // Thesis card: its own section, the same card look, opens the same modal.
+  $('#thesis-card').innerHTML = thesisCardHTML();
+  probeThesisCover();
+
   const c = SITE.contact;
   const links = [
     c.whatsapp && { href: `https://wa.me/${c.whatsapp}`, icon: 'whatsapp', title: 'WhatsApp', sub: `+${c.whatsapp}` },
@@ -500,6 +614,70 @@ function renderPage() {
       </a>`,
     )
     .join('');
+}
+
+/* ---------- Thesis card (featured graduation project) ---------- */
+function thesisCardHTML() {
+  const t = SITE.thesis;
+  if (!t) return '';
+  const cover = t.screenshots && t.screenshots.length
+    ? `<img src="${esc(t.screenshots[0])}" alt="${esc(t.name)} screenshot" width="1600" height="1000" loading="lazy" decoding="async" />`
+    : t.logo
+      ? `<img class="thesis-logo" data-logo="1" src="${esc(t.logo)}" alt="${esc(t.name)} app logo" width="800" height="800" decoding="async" />`
+      : `<div class="cover-empty">${icon('school', 42)}<span>Screenshots coming soon</span></div>`;
+  return `
+      <article class="glass thesis-card reveal" aria-label="${esc(t.name)} (graduation project)">
+        <div class="project-cover">
+          <span class="thesis-badge">${esc(t.badge)}</span>
+          ${cover}
+          ${t.logo ? `
+          <span class="thesis-corner" aria-hidden="true">
+            <svg class="thesis-cap" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" focusable="false">
+              <path class="cap-board" d="M32 7 58 20 32 33 6 20Z" />
+              <path class="cap-base" d="M20 26.5v9.5c0 4.8 5.4 8 12 8s12-3.2 12-8V26.5l-12 5.6z" />
+              <circle class="cap-btn" cx="32" cy="20" r="2.6" />
+              <path class="cap-tassel" d="M58 20v16" />
+              <circle class="cap-knot" cx="58" cy="39" r="4" />
+            </svg>
+            <img class="corner-img" src="${esc(t.logo)}" alt="" width="128" height="128" decoding="async" />
+          </span>` : ''}
+        </div>
+        <div class="project-body">
+          <h3>${esc(t.name)}</h3>
+          <p>${esc(t.short)}</p>
+          <div class="tags">${t.tech.slice(0, 5).map((x) => `<span class="tag">${esc(x)}</span>`).join('')}</div>
+          <div class="card-actions">
+            ${demoButton(t, { small: true })}
+            ${githubButton(t)}
+            <button type="button" class="btn btn-primary btn-small">View Details</button>
+          </div>
+        </div>
+      </article>`;
+}
+
+function setThesisCover(src) {
+  const cover = $('#thesis-card .project-cover');
+  if (!cover || !src) return;
+  // Replace the logo cover with the real screenshot; keep the corner logo
+  // (.thesis-corner img) untouched. Idempotent: only inserts if missing.
+  cover.querySelector('img.thesis-logo')?.remove();
+  cover.querySelector('.cover-empty')?.remove();
+  if (!cover.querySelector('img.cover-shot')) {
+    cover.insertAdjacentHTML(
+      'beforeend',
+      `<img class="cover-shot" src="${esc(src)}" alt="${esc(SITE.thesis.name)} screenshot" width="1600" height="1000" loading="lazy" decoding="async" />`,
+    );
+  }
+}
+
+// The card cover tries shot-1.webp once at load, so the cover appears as
+// soon as the first screenshot exists (no code edit needed).
+function probeThesisCover() {
+  const t = SITE.thesis;
+  if (!t || (t.screenshots && t.screenshots.length)) return;
+  const img = new Image();
+  img.onload = () => setThesisCover(img.src);
+  img.src = `${t.materialsFolder}shot-1.webp`;
 }
 
 /* ---------- Rotating titles ---------- */
@@ -601,7 +779,7 @@ function startParticles() {
 /* ---------- Very subtle tilt on project cards (mouse only) ---------- */
 function startTilt() {
   if (reduceMotion || !finePointer) return;
-  document.querySelectorAll('.project-card').forEach((card) => {
+  document.querySelectorAll('.project-card, .thesis-card').forEach((card) => {
     card.addEventListener('mousemove', (e) => {
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
@@ -613,11 +791,15 @@ function startTilt() {
   });
 }
 
-/* ---------- Project modal: 4 accessible tabs, gallery, modules, zoom ---------- */
+/* ---------- Project modal: accessible tabs (per-project labels), gallery, modules, zoom ---------- */
 const modal = $('#modal');
 const panel = $('#modal-panel');
-const TAB_KEYS = ['overview', 'problem-solving', 'architecture', 'screenshots'];
+const DEFAULT_TAB_KEYS = ['overview', 'problem-solving', 'architecture', 'screenshots'];
 const TAB_LABELS = { overview: 'Overview', 'problem-solving': 'Problem Solving', architecture: 'Architecture', screenshots: 'Screenshots & Modules' };
+// A project may define its own tabs via tabLabels (the thesis does);
+// the keys of that object are also the deep-link slugs.
+const tabKeysFor = (pr) => (pr && pr.tabLabels ? Object.keys(pr.tabLabels) : DEFAULT_TAB_KEYS);
+const findProject = (id) => SITE.projects.find((p) => p.id === id) || (SITE.thesis && SITE.thesis.id === id ? SITE.thesis : null);
 const HASH_RE = /^#project\/([a-z0-9-]+)(?:\/([a-z-]+))?$/;
 
 let currentProject = null;
@@ -631,12 +813,47 @@ function setHash(url, push) {
   catch { location.hash = url; } // fallback for environments that block history API
 }
 
+// A real link is a non-empty string that is not a [CONFIRM] placeholder.
+const realUrl = (v) => {
+  const u = String(v || '').trim();
+  return u && !u.startsWith('[') ? u : '';
+};
+
+// GitHub button shared by the thesis card and the modal. While the URL is empty
+// or still a [CONFIRM] placeholder, it renders disabled with a tooltip instead
+// of a dead link.
+function githubButton(pr, { small = false, primary = false } = {}) {
+  const url = realUrl(pr.github);
+  const size = small ? ' btn-small' : '';
+  if (!url) {
+    return `<button type="button" class="btn btn-ghost${size}" disabled title="Repository coming soon" aria-disabled="true">${icon('github', 18)} View on GitHub</button>`;
+  }
+  return `<a class="btn ${primary ? 'btn-primary' : 'btn-ghost'}${size}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${icon('github', 18)} View on GitHub</a>`;
+}
+
+// Optional "Live Demo" link (thesis): rendered only when demo holds a real
+// URL, matching the style of the other buttons.
+function demoButton(pr, { small = false, primary = false } = {}) {
+  const url = realUrl(pr.demo);
+  if (!url) return '';
+  return `<a class="btn ${primary ? 'btn-primary' : 'btn-ghost'}${small ? ' btn-small' : ''}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Live Demo</a>`;
+}
+
 function actionButtons(pr, compact = false) {
-  const btn = (href, label, primary) =>
-    href ? `<a class="btn ${primary ? 'btn-primary' : 'btn-ghost'} btn-small" href="${esc(href)}" target="_blank" rel="noopener">${label}</a>` : '';
+  const btn = (href, label, primary) => {
+    const url = realUrl(href);
+    return url ? `<a class="btn ${primary ? 'btn-primary' : 'btn-ghost'} btn-small" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>` : '';
+  };
+  if (pr.thesis) {
+    return (
+      demoButton(pr, { primary: true }) +
+      githubButton(pr, { primary: !realUrl(pr.demo) }) +
+      btn(pr.pdf, `${icon('file', 18)} Read the thesis (PDF)`)
+    );
+  }
   return (
     btn(pr.demo, 'Live Demo', true) +
-    btn(pr.github, `${icon('github', 18)} View on GitHub`, !pr.demo)
+    btn(pr.github, `${icon('github', 18)} View on GitHub`, !realUrl(pr.demo))
   );
 }
 
@@ -685,53 +902,100 @@ function moduleMarkup(pr) {
     .join('')}</div>`;
 }
 
+// The "Screenshots & Modules" / "Modules & Screenshots" panel: gallery or
+// empty state, plus the module cards.
+function dataPanelHTML(pr) {
+  return `${shotsMarkup(pr)}${moduleMarkup(pr)}`;
+}
+
+// Thesis screenshots: files dropped as shot-1.webp ... shot-N.webp into
+// materialsFolder are detected when the thesis modal first opens.
+let thesisShotsProbed = false;
+function probeShots(folder, count) {
+  return Promise.all(
+    Array.from({ length: count }, (_, i) =>
+      new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(`${folder}shot-${i + 1}.webp`);
+        img.onerror = () => resolve('');
+        img.src = `${folder}shot-${i + 1}.webp`;
+      }),
+    ),
+  ).then((list) => list.filter(Boolean));
+}
+
+function ensureThesisShots() {
+  const t = SITE.thesis;
+  if (!t || thesisShotsProbed || (t.screenshots && t.screenshots.length)) return;
+  thesisShotsProbed = true;
+  probeShots(t.materialsFolder, t.materialsMax).then((found) => {
+    if (!found.length) return;
+    t.screenshots = found;
+    setThesisCover(found[0]);
+    if (!modal.hidden && currentProject && currentProject.id === 'thesis') {
+      const dataPanel = panel.querySelector('[data-panel="modules-screenshots"]');
+      if (dataPanel) dataPanel.innerHTML = dataPanelHTML(t);
+    }
+  });
+}
+
 function buildModal(pr) {
+  const keys = tabKeysFor(pr);
+  const label = (key) => (pr.tabLabels && pr.tabLabels[key]) || TAB_LABELS[key] || key;
   const tabBtn = (key, active) =>
-    `<button class="tab" role="tab" id="tab-${key}" aria-controls="panel-${key}" aria-selected="${active}" tabindex="${active ? 0 : -1}" data-tab="${key}">${TAB_LABELS[key]}</button>`;
+    `<button class="tab" role="tab" id="tab-${key}" aria-controls="panel-${key}" aria-selected="${active}" tabindex="${active ? 0 : -1}" data-tab="${key}">${esc(label(key))}</button>`;
+  const backLabel = pr.thesis ? '&larr; Back to Thesis' : '&larr; Back to Projects';
 
-  const overviewPanel = `
-    <p class="panel-lead">${esc(pr.description)}</p>
-    <div class="tags panel-tags">${pr.tech.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
-    <div class="modal-actions">${actionButtons(pr)}</div>`;
-
-  const problemPanel = pointsList(pr.problemSolving, true);
-
-  const archPanel = `
-    <div class="arch-grid">
-      ${pointsList(pr.architecture.points)}
-      <figure class="arch-figure">
-        ${diagram(pr.architecture.diagram)}
-        <figcaption>${esc(pr.architecture.caption)}</figcaption>
-      </figure>
-    </div>`;
-
-  const shotsPanel = `${shotsMarkup(pr)}${moduleMarkup(pr)}`;
+  // One panel builder per kind of tab (works for projects and the thesis).
+  const panelHTML = (key) => {
+    if (key === 'overview') {
+      return `
+        <p class="panel-lead">${esc(pr.description)}</p>
+        <div class="tags panel-tags">${pr.tech.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+        <div class="modal-actions">${actionButtons(pr)}</div>`;
+    }
+    if (key === 'architecture' || key === 'methodology') {
+      return `
+        <div class="arch-grid">
+          ${pointsList(pr.architecture.points)}
+          <figure class="arch-figure">
+            ${diagram(pr.architecture.diagram)}
+            <figcaption>${esc(pr.architecture.caption)}</figcaption>
+          </figure>
+        </div>`;
+    }
+    if (key === 'screenshots' || key === 'modules-screenshots') return dataPanelHTML(pr);
+    return pointsList(pr.problemSolving, true);
+  };
 
   return `
     <div class="modal-top">
-      <button class="btn btn-ghost btn-small" data-close>&larr; Back to Projects</button>
+      <button class="btn btn-ghost btn-small" data-close>${backLabel}</button>
+      ${pr.thesis ? `<div class="modal-actions">${githubButton(pr, { small: true })}</div>` : ''}
     </div>
     <div class="modal-head">
       <h2 id="modal-title">${esc(pr.name)}</h2>
       <p class="modal-short">${esc(pr.short)}</p>
     </div>
     <div class="tablist" role="tablist" aria-label="${esc(pr.name)} details">
-      ${tabBtn('overview', true)}${tabBtn('problem-solving', false)}${tabBtn('architecture', false)}${tabBtn('screenshots', false)}
+      ${keys.map((key, i) => tabBtn(key, i === 0)).join('')}
     </div>
-    <div class="tabpanel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0" data-panel="overview">${overviewPanel}</div>
-    <div class="tabpanel" role="tabpanel" id="panel-problem-solving" aria-labelledby="tab-problem-solving" tabindex="0" data-panel="problem-solving" hidden>${problemPanel}</div>
-    <div class="tabpanel" role="tabpanel" id="panel-architecture" aria-labelledby="tab-architecture" tabindex="0" data-panel="architecture" hidden>${archPanel}</div>
-    <div class="tabpanel" role="tabpanel" id="panel-screenshots" aria-labelledby="tab-screenshots" tabindex="0" data-panel="screenshots" hidden>${shotsPanel}</div>
+    ${keys
+      .map(
+        (key, i) =>
+          `<div class="tabpanel" role="tabpanel" id="panel-${key}" aria-labelledby="tab-${key}" tabindex="0" data-panel="${key}"${i === 0 ? '' : ' hidden'}>${panelHTML(key)}</div>`,
+      )
+      .join('')}
     <div class="modal-top modal-end">
-      <button class="btn btn-ghost btn-small" data-close>&larr; Back to Projects</button>
+      <button class="btn btn-ghost btn-small" data-close>${backLabel}</button>
       <div class="modal-actions modal-actions-end">${actionButtons(pr)}</div>
     </div>`;
 }
 
 function openProject(id, tab = 'overview', push = true) {
-  const pr = SITE.projects.find((p) => p.id === id);
+  const pr = findProject(id);
   if (!pr) return;
-  const tabGiven = TAB_KEYS.includes(tab);
+  const tabGiven = tabKeysFor(pr).includes(tab);
   const sameOpen = !modal.hidden && currentProject && currentProject.id === id;
   if (sameOpen) {
     setTab(tabGiven ? tab : 'overview');
@@ -741,6 +1005,7 @@ function openProject(id, tab = 'overview', push = true) {
   lastFocus = document.activeElement;
   currentProject = pr;
   currentTab = 'overview';
+  if (pr.thesis) ensureThesisShots();
   panel.innerHTML = buildModal(pr);
   modal.hidden = false;
   document.body.classList.add('locked');
@@ -757,12 +1022,13 @@ function closeProject(push = true) {
   document.body.classList.remove('locked');
   const clear = () => { modal.hidden = true; panel.innerHTML = ''; currentProject = null; currentTab = 'overview'; };
   if (reduceMotion) clear(); else setTimeout(clear, 280);
-  if (push) setHash('#projects', true);
+  if (push) setHash(currentProject && currentProject.thesis ? '#thesis' : '#projects', true);
   lastFocus?.focus();
 }
 
 function setTab(key, opts = {}) {
-  if (!TAB_KEYS.includes(key)) key = 'overview';
+  const keys = tabKeysFor(currentProject);
+  if (!keys.includes(key)) key = keys[0];
   currentTab = key;
   panel.querySelectorAll('[role="tab"]').forEach((t) => {
     const active = t.dataset.tab === key;
@@ -799,8 +1065,9 @@ function zoom(src, alt) {
 
 function syncFromHash() {
   const m = location.hash.match(HASH_RE);
-  if (m && SITE.projects.some((p) => p.id === m[1])) {
-    const tab = TAB_KEYS.includes(m[2]) ? m[2] : 'overview';
+  const target = m && findProject(m[1]);
+  if (target) {
+    const tab = tabKeysFor(target).includes(m[2]) ? m[2] : 'overview';
     if (!modal.hidden && currentProject && currentProject.id === m[1]) setTab(tab);
     else openProject(m[1], tab, false);
   } else if (!modal.hidden) closeProject(false);
@@ -810,6 +1077,13 @@ function startModal() {
   $('#project-grid').addEventListener('click', (e) => {
     const card = e.target.closest('[data-project]');
     if (card) openProject(card.dataset.project);
+  });
+
+  // Thesis card: clicking anywhere on it opens the same modal. Real links
+  // (GitHub, once enabled) act on their own; a disabled button never fires.
+  $('#thesis-card')?.addEventListener('click', (e) => {
+    if (e.target.closest('a')) return;
+    openProject('thesis');
   });
 
   modal.addEventListener('click', (e) => {
@@ -827,12 +1101,13 @@ function startModal() {
   modal.addEventListener('keydown', (e) => {
     if (e.target.closest('[role="tablist"]') && ['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) {
       e.preventDefault();
-      const idx = TAB_KEYS.indexOf(currentTab);
-      const next = e.key === 'ArrowRight' ? (idx + 1) % TAB_KEYS.length
-        : e.key === 'ArrowLeft' ? (idx - 1 + TAB_KEYS.length) % TAB_KEYS.length
+      const keys = tabKeysFor(currentProject);
+      const idx = keys.indexOf(currentTab);
+      const next = e.key === 'ArrowRight' ? (idx + 1) % keys.length
+        : e.key === 'ArrowLeft' ? (idx - 1 + keys.length) % keys.length
         : e.key === 'Home' ? 0
-        : TAB_KEYS.length - 1;
-      setTab(TAB_KEYS[next], { focusTab: true, updateHash: true });
+        : keys.length - 1;
+      setTab(keys[next], { focusTab: true, updateHash: true });
     }
   });
 
@@ -840,8 +1115,9 @@ function startModal() {
     if (!$('#lightbox').hidden) { if (e.key === 'Escape') $('#lightbox').hidden = true; return; }
     if (modal.hidden) return;
     if (e.key === 'Escape') return closeProject();
-    if (e.key === 'ArrowRight' && currentTab === 'screenshots' && !e.target.closest('[role="tablist"]')) showShot(gallery.i + 1);
-    if (e.key === 'ArrowLeft' && currentTab === 'screenshots' && !e.target.closest('[role="tablist"]')) showShot(gallery.i - 1);
+    const galleryTab = currentTab === 'screenshots' || currentTab === 'modules-screenshots';
+    if (e.key === 'ArrowRight' && galleryTab && !e.target.closest('[role="tablist"]')) showShot(gallery.i + 1);
+    if (e.key === 'ArrowLeft' && galleryTab && !e.target.closest('[role="tablist"]')) showShot(gallery.i - 1);
     if (e.key === 'Tab') {
       const focusables = [...panel.querySelectorAll('a[href], button:not([disabled]), input, textarea, [tabindex]:not([tabindex="-1"])')]
         .filter((el) => !el.closest('[hidden]') && el.offsetParent !== null);

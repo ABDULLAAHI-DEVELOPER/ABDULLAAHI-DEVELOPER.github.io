@@ -217,6 +217,51 @@ body.loaded .hero-photo { animation-delay: 0.2s; }
 .tag { font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: #cdd7ec; }
 .project-open { margin-top: var(--sp-2); color: var(--accent); font-weight: 600; font-size: 0.92rem; }
 
+/* ---------- Thesis card (featured graduation project) ---------- */
+.thesis-wrap { max-width: 720px; margin: 0 auto; perspective: 1200px; }
+.thesis-card {
+  position: relative; overflow: hidden; cursor: pointer;
+  transition: transform 0.25s ease-out, box-shadow 0.3s, border-color 0.3s;
+  --mx: 50%; --my: 50%;
+}
+.thesis-card::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(34, 211, 238, 0.1), transparent 45%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.thesis-card:hover::before, .thesis-card:focus-within::before { opacity: 1; }
+.thesis-card:hover { border-color: rgba(34, 211, 238, 0.4); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5); }
+.thesis-card .project-cover { position: relative; }
+.thesis-card:hover .project-cover img:not(.corner-img) { transform: scale(1.04); }
+.thesis-badge {
+  position: absolute; top: 12px; left: 12px; z-index: 3;
+  padding: 4px 12px; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 0.78rem; font-weight: 700;
+}
+
+/* App logo "wearing" a graduation cap — top-right corner of the thesis card */
+.thesis-corner { position: absolute; top: 14px; right: 14px; z-index: 3; width: 68px; height: 68px; pointer-events: none; }
+.thesis-corner .corner-img { display: block; width: 68px; height: 68px; border-radius: 16px; object-fit: cover; border: 2px solid var(--bg); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55); }
+.thesis-cap {
+  position: absolute; top: -4px; left: -11px; width: 36px; height: 36px;
+  transform: rotate(-24deg); filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+}
+.cap-board { fill: #0d1528; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.cap-base { fill: #0a0f1c; stroke: rgba(255, 255, 255, 0.28); stroke-width: 1.5; stroke-linejoin: round; }
+.cap-btn { fill: var(--accent); }
+.cap-tassel { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; }
+.cap-knot { fill: var(--accent); }
+
+@media (max-width: 640px) {
+  .thesis-corner { top: 10px; right: 10px; width: 54px; height: 54px; }
+  .thesis-corner .corner-img { width: 54px; height: 54px; border-radius: 13px; }
+  .thesis-cap { width: 29px; height: 29px; top: -2px; left: -9px; }
+}
+.card-actions { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin-top: var(--sp-2); }
+.btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+.btn[disabled]:hover { background: transparent; border-color: rgba(34, 211, 238, 0.45); box-shadow: none; }
+
 /* ---------- Expertise ---------- */
 .expertise-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--sp-3);
