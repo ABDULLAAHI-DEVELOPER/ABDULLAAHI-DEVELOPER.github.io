@@ -1,6 +1,6 @@
 # Abdilahi | Software Developer Portfolio
 
-Live: https://.github.io/
+Live: https://abdilahi-developer.github.io/
 
 A professional portfolio in plain HTML, CSS and JavaScript (no build step). Dark glass design, one cyan accent, accessible project modals with per-project tabs, and all content in one place.
 
