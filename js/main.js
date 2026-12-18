@@ -64,7 +64,7 @@ const SITE = {
   contact: {
     whatsapp: '252636276247', // with country code, digits only (rendered as +252636276247)
     email: 'cabdallejeesto@gmail.com',
-    github: 'https://github.com/',
+    github: 'https://github.com/Abdilahi-developer',
   },
 
   expertise: [
