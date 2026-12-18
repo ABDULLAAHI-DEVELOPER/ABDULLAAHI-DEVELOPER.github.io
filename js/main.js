@@ -206,8 +206,8 @@ const SITE = {
         'Sema Kenya teaches Kenyan Swahili the way Kenyans speak it, from beginner (A1) to upper intermediate (B2): 32 units, ' +
         '208 lessons and 1,176 words and phrases, with explanations in English or Somali and over 3,000 recorded audio clips.',
       tech: ['React', 'TypeScript', 'Vite', 'PWA', 'Python (audio)', 'GitHub Actions'],
-      github: 'https://github.com//sema-kenya',
-      demo: 'https://.github.io/sema-kenya/',
+      github: 'https://github.com/Abdilahi-developer/sema-kenya',
+      demo: 'https://abdilahi-developer.github.io/sema-kenya/',
       screenshots: [
         'assets/projects/sema-kenya/shot-1.webp', // welcome, learning path, new word
         'assets/projects/sema-kenya/shot-2.webp', // exercise, conversation, story
@@ -255,7 +255,7 @@ const SITE = {
         'offline US map. It is built with Laravel 11, MySQL, Blade, Tailwind and Alpine.js, packaged with Docker, and was ' +
         'developed with AI assistance.',
       tech: ['Laravel 11', 'MySQL', 'Blade', 'Tailwind', 'Alpine.js', 'Leaflet', 'Docker'],
-      github: 'https://github.com//truck-accounting', // <-- TODO: replace with the real repo link when the repository is up
+      github: 'https://github.com/Abdilahi-developer/truck-accounting', // <-- TODO: replace with the real repo link when the repository is up
       demo: '',
       screenshots: [
         'assets/projects/truck-accounting/shot-1.webp', // loads table: lane, rate, driver, broker, status
