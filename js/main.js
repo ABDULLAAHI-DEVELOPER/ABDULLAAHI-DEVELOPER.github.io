@@ -346,7 +346,7 @@ const SITE = {
       'plans, calorie and nutrition tracking, mobile apps, trainer consultation, progress tracking ' +
       'and analytics, and wearable integration.',
     tech: ['PHP', 'MySQL', 'JavaScript', 'Bilingual (English/Somali)', 'Prototyping'],
-    github: '', // [CONFIRM: GitHub repository URL] paste the real repository URL here to enable the GitHub buttons
+    github: 'https://github.com/Abdilahi-developer/digital-health-fitness', // [CONFIRM: GitHub repository URL] paste the real repository URL here to enable the GitHub buttons
     demo: '', // [CONFIRM: live demo URL, optional] paste a real URL here to show a "Live Demo" button
     pdf: '', // <-- optional: link to the thesis PDF to show a "Read the thesis (PDF)" button
     tabLabels: {
